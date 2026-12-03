@@ -385,22 +385,22 @@ dialog::backdrop { background: #1e302a69; backdrop-filter: blur(2px); }
 @media(max-width:600px){ #terrain-status, #sheet-status {font-size:.62rem; max-width:115px;} .map-foot {gap:5px;} }
 @media(max-width:500px){ .map-coord { min-width: 0; white-space: nowrap; } .map-coord .icon { display:none; } .map-foot .water-credit { font-size:.65rem; } .map-foot:has(#terrain-status:not(:empty), #sheet-status:not(:empty)) .map-coord { display:none; } }
 
-.language-menu { position: relative; display: inline-flex; flex: none; align-items: center; align-self: center; height: 36px; border: 1px solid #f5ebcf38; border-radius: 5px; color: #f4f1e6; }
-.topbar > .language-menu { margin-left: auto; }
-.topbar .notes-button { margin-left: 9px; }
-.language-menu:focus-within { outline: 2px solid #c49d65; outline-offset: 2px; }
-.language-menu:hover { background: #ffffff0b; }
-.language-menu select { width: 100%; height: 100%; appearance: none; background: transparent; color: inherit; cursor: pointer; font: 500 .86rem/1.4 var(--sans); border: 0; border-radius: inherit; outline: 0; padding: 0 23px 0 32px; }
-.language-menu select option { color: #26372e; background: #fbfaf5; }
-.language-menu .icon { position: absolute; pointer-events: none; }
-.language-globe { left: 9px; width: 16px; height: 16px; color: #dac79f; }
-.language-chevron { right: 6px; width: 12px; height: 12px; }
-.dialog-top > .language-menu { margin-left: auto; height: 32px; border-color: #c4c7b6; color: #435643; }
+.language-switch { display: inline-flex; flex: none; align-items: center; align-self: center; height: 36px; padding: 0 10px; border: 1px solid #f5ebcf38; border-radius: 5px; color: #f4f1e6; font: 500 .875rem/1.4 var(--sans); }
+.topbar > .language-switch { margin-left: 9px; }
+.language-switch:focus-visible { outline: 2px solid #c49d65; outline-offset: 2px; }
+.language-switch:hover { background: #ffffff0b; }
+.language-switch > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+html[lang="en"] .language-switch > [lang="en"],
+html[lang="hy"] .language-switch > [lang="hy"] { display: none; }
+/* Render the flag glyphs from Noto Color Emoji consistently, including offline. */
+.language-switch > span::before { content: ""; width: 1.4rem; height: 1.05rem; flex: none; background: center / contain no-repeat; }
+.language-switch > [lang="hy"]::before { background-image: url("data:image/webp;base64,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"); }
+.language-switch > [lang="en"]::before { background-image: url("data:image/webp;base64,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"); }
+.dialog-top > .language-switch { margin-left: auto; height: 32px; border-color: #c4c7b6; color: #435643; }
+.dialog-top > .language-switch:hover { background: #edf0e4; }
 .dialog-top > div { min-width: 0; }
 .dialog-top h2 { overflow-wrap: anywhere; }
 .dialog-close { flex-shrink: 0; }
-.dialog-top .language-globe { color: #57694e; }
-#atlas-language, #dialog-language { min-width: 102px; }
 :lang(hy) .eyebrow { letter-spacing: .035em; }
 :lang(hy) .brand span { letter-spacing: -.045em; font-size: 1.55rem; }
 :lang(hy) .masthead h1, :lang(hy) .detail-hero h2 { letter-spacing: -.024em; }
@@ -409,27 +409,29 @@ dialog::backdrop { background: #1e302a69; backdrop-filter: blur(2px); }
 @media (max-width: 850px) { .primary-nav { margin-left: 14px; } }
 @media (max-width: 760px) {
   .primary-nav { margin-left: auto; }
-  .topbar > .language-menu { margin-left: 8px; height: 32px; }
+  .topbar > .language-switch { margin-left: 5px; height: 32px; }
   .topbar .notes-button { margin-left: 5px; }
-  .language-menu select { font-size: .82rem; }
   :lang(hy) .legend { max-width: 220px; }
 }
 @media (max-width: 600px) {
   .topbar .nav-item { justify-content: center; min-width: 33px; padding: 0 7px; }
   .topbar .nav-item .icon { display: inline-block; width: 18px; height: 18px; }
   .topbar .nav-item span { display: none; }
-  .topbar .language-globe { display: none; }
-  .topbar .language-menu select { padding-left: 8px; padding-right: 17px; }
-  #atlas-language { min-width: 73px; }
+  .topbar .language-switch { padding-inline: 6px; }
+  .topbar .language-switch > span { gap: 4px; }
   :lang(hy) .brand span { font-size: 1.18rem; }
 }
 @media (max-width: 375px) {
   .topbar { padding-inline: 8px; }
   .topbar .brand { gap: 5px; }
   .topbar .brand img { width: 25px; height: 25px; }
-  .topbar .language-menu { margin-left: 4px; }
+  .topbar .language-switch { margin-left: 4px; }
   .dialog-top { gap: 6px; }
   .dialog-top h2 { font-size: 1.55rem; }
+}
+@media (max-width: 359px) {
+  .topbar .brand img { display: none; }
+  .topbar .nav-item { min-width: 26px; padding-inline: 4px; }
 }
 </style>
 </head>
@@ -442,8 +444,10 @@ dialog::backdrop { background: #1e302a69; backdrop-filter: blur(2px); }
       <button id="nav-map" aria-label="Map explorer" title="Map explorer" class="nav-item active" aria-current="page" data-i18n-attrs="aria-label title"><svg class="icon"><use href="#i-map"/></svg><span data-i18n>Map explorer</span></button>
       <button id="nav-index" aria-label="Place index" title="Place index" class="nav-item" data-i18n-attrs="aria-label title"><svg class="icon"><use href="#i-index"/></svg><span data-i18n>Place index</span></button>
     </nav>
-    <label class="language-menu"><svg class="icon language-globe" aria-hidden="true"><use href="#i-language"/></svg><select id="atlas-language" data-language aria-label="Atlas language" title="Atlas language" data-i18n-attrs="aria-label title"><option lang="en" value="en">English</option><option lang="hy" value="hy">Հայերեն</option></select><svg class="icon language-chevron" aria-hidden="true"><use href="#i-down"/></svg></label>
     <button class="notes-button" id="nav-notes" aria-label="Atlas notes" data-i18n-attrs="aria-label"><svg class="icon"><use href="#i-book"/></svg><span data-i18n>Atlas notes</span></button>
+    <button type="button" id="atlas-language" class="language-switch" data-language title="Change atlas language" data-i18n-attrs="title">
+      <span lang="hy">Հայարեն</span><span lang="en">English</span>
+    </button>
   </header>
   <main class="workspace">
     <aside class="sidebar" aria-label="Explore locations" data-i18n-attrs="aria-label">
@@ -556,7 +560,13 @@ dialog::backdrop { background: #1e302a69; backdrop-filter: blur(2px); }
     </section>
   </main>
   <dialog id="atlas-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-top"><div><span id="dialog-context" class="eyebrow"></span><h2 id="dialog-title"></h2></div><label class="language-menu"><svg class="icon language-globe" aria-hidden="true"><use href="#i-language"/></svg><select id="dialog-language" data-language aria-label="Atlas language" title="Atlas language" data-i18n-attrs="aria-label title"><option lang="en" value="en">English</option><option lang="hy" value="hy">Հայերեն</option></select><svg class="icon language-chevron" aria-hidden="true"><use href="#i-down"/></svg></label><button class="icon-button dialog-close" id="close-dialog" aria-label="Close dialog" data-i18n-attrs="aria-label"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <div class="dialog-top">
+      <div><span id="dialog-context" class="eyebrow"></span><h2 id="dialog-title"></h2></div>
+      <button type="button" id="dialog-language" class="language-switch" data-language title="Change atlas language" data-i18n-attrs="title">
+        <span lang="hy">Հայարեն</span><span lang="en">English</span>
+      </button>
+      <button class="icon-button dialog-close" id="close-dialog" aria-label="Close dialog" data-i18n-attrs="aria-label"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
     <div id="dialog-content"></div>
   </dialog>
   <div class="sr-only" role="status" id="announcer" aria-live="polite"></div>
@@ -602,7 +612,6 @@ dialog::backdrop { background: #1e302a69; backdrop-filter: blur(2px); }
     map: '<path d="m3 5 6-2 6 2 6-2v15l-6 3-6-3-6 3Z"/><path d="M9 3v15m6-13v16"/>',
     index: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h6m-6 4h6m-6 4h4"/>',
     book: '<path d="M3 4.5c3.2-.8 5.8-.3 9 2.2 3.2-2.5 5.8-3 9-2.2v14c-3.2-.8-5.8-.3-9 2.2-3.2-2.5-5.8-3-9-2.2zM12 6.7v14"/>',
-    language: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.1" ry="9"/><path d="M3 12h18"/>',
     search: '<circle cx="10.4" cy="10.4" r="6.4"/><path d="m15.1 15.1 4.9 4.9"/>',
     layers: '<path d="m3 8 9-5 9 5-9 5zM3.5 12.4 12 17l8.5-4.6M3.5 16.5 12 21l8.5-4.5"/>',
     down:'<path d="m6.5 9 5.5 5.5L17.5 9"/>', plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
@@ -5606,7 +5615,7 @@ window.ATLAS_HISTORICAL_NAMES = {
     'Forest': 'Անտառ', 'Desert': 'Անապատ', 'Mountains': 'Լեռներ', 'Open land': 'Բաց տարածք', 'Mountain peak': 'Լեռնագագաթ', 'Climate data': 'Կլիմայական տվյալներ',
     'Arev Atlas': 'Արև ատլաս', 'Arev Atlas home': 'Արև ատլասի գլխավոր էջ',
     'Atlas views': 'Ատլասի բաժիններ', 'Map explorer': 'Քարտեզ', 'Place index': 'Տեղանունների ցանկ',
-    'Atlas notes': 'Ատլասի մասին', 'Atlas language': 'Ատլասի լեզու', 'Explore locations': 'Ուսումնասիրել վայրերը',
+    'Atlas notes': 'Ատլասի մասին', 'Change atlas language': 'Փոխել ատլասի լեզուն', 'Explore locations': 'Ուսումնասիրել վայրերը',
     'Expand place panel': 'Ընդարձակել տեղանունների վահանակը', 'Reduce place panel': 'Փոքրացնել տեղանունների վահանակը',
     'Late antiquity · 4th century CE': 'Ուշ անտիկ շրջան · մ. թ. IV դար', 'Greater Armenia': 'Մեծ Հայք',
     'Explore Mount Ararat': 'Ուսումնասիրել Մասիս լեռը', 'Engraved illustration of the two summits of Mount Ararat (Masis)': 'Մասիսի (Արարատ լեռան) զույգ գագաթները պատկերող փորագրանկար',
@@ -5673,7 +5682,7 @@ window.ATLAS_HISTORICAL_NAMES = {
   const textElements = [...document.querySelectorAll('[data-i18n]')].map(el => [el, el.textContent]);
   const attributes = [...document.querySelectorAll('[data-i18n-attrs]')].flatMap(el =>
     el.dataset.i18nAttrs.split(' ').map(attr => [el, attr, el.getAttribute(attr)]));
-  const pickers = [...document.querySelectorAll('[data-language]')];
+  const languageButtons = document.querySelectorAll('[data-language]');
   const storeKey = 'arev-atlas-language';
   const browserLang = window.navigator?.language?.split('-')[0];
   let lang = browserLang === 'hy' ? 'hy' : 'en';
@@ -5715,7 +5724,6 @@ window.ATLAS_HISTORICAL_NAMES = {
     collator = new Intl.Collator(lang, {sensitivity:'base', numeric:true});
     for (const [el, key] of textElements) el.textContent = t(key);
     for (const [el, attr, key] of attributes) el.setAttribute(attr, t(key));
-    for (const select of pickers) select.value = lang;
     const secondary = document.getElementById('atlas-secondary-name');
     secondary.lang = lang === 'hy' ? 'en' : 'hy';
     secondary.textContent = lang === 'hy' ? 'Greater Armenia' : 'Մեծ Հայք';
@@ -5729,7 +5737,9 @@ window.ATLAS_HISTORICAL_NAMES = {
   }
   window.AtlasLanguage = {get lang(){return lang;}, get collator(){return collator;}, t, name, record, set, displayText, armenianText:key=>hy[key]??key,
     number:n => n.toLocaleString(lang), direction:code => lang === 'en' ? code : (code === 'N' ? hy.North : hy.East)};
-  for (const select of pickers) select.addEventListener('change', () => set(select.value));
+  for (const button of languageButtons) {
+    button.addEventListener('click', () => set(lang === 'en' ? 'hy' : 'en'));
+  }
   apply();
 })();
 
